@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anisa Wulandari — Business & Systems Analyst Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #10203F;
+      --navy: #142850;
+      --accent: #2D5FAF;
+      --accent-soft: #EEF4FF;
+      --bg-page: #F6F8FC;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #5A6B82;
+      --border: #E2E8F0;
+      --success: #0F766E;
+      --success-bg: #ECFDF5;
+      --shadow-sm: 0 2px 10px rgba(20, 40, 80, 0.05);
+      --shadow-md: 0 12px 30px rgba(20, 40, 80, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--navy);
+      color: #FFFFFF !important;
+      padding: 0.5rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero / About Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-page) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.75rem;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(20, 40, 80, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .profile-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .profile-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #E2E8F0;
+      margin-bottom: 1rem;
+    }
+
+    .profile-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .profile-meta-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .profile-meta-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Section General */
+    section {
+      padding: 4.25rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+      max-width: 680px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .skill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    /* Projects & Experience Cards */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .case-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+    }
+
+    .case-header h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .metric-pill {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #A7F3D0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.38rem 0.8rem;
+      border-radius: 8px;
+    }
+
+    .case-body-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .case-details h4 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin: 1.1rem 0 0.45rem;
+    }
+
+    .case-details h4:first-child {
+      margin-top: 0;
+    }
+
+    .case-details p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .case-details ul {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .case-details li {
+      margin-bottom: 0.55rem;
+    }
+
+    .case-details li strong {
+      color: var(--text-main);
+    }
+
+    .visual-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .visual-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      cursor: zoom-in;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+
+    .visual-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+      text-align: center;
+    }
+
+    /* Contact / Footer */
+    .contact-section {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 4.25rem 0 3rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .contact-card h2 {
+      color: #FFFFFF;
+      font-size: 2.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-card p {
+      color: #CBD5E1;
+      font-size: 1.02rem;
+      max-width: 520px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .contact-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      display: block;
+    }
+
+    .contact-value {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #94A3B8;
+      font-size: 0.85rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .case-body-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.15rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">Anisa<span>.</span>Wulandari</a>
+      <ul class="nav-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Leadership</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Work Together</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero & About Me -->
+  <section id="about" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-status">
+          <span class="badge-dot"></span>
+          Open for Business Analyst, Systems Analyst, or Data/Operations Internships &amp; Entry-Level Roles
+        </div>
+        <h1>Anisa Wulandari</h1>
+        <p class="hero-subtitle">Information Systems Student &bull; Cakrawala University</p>
+        <p class="hero-bio">
+          I'm an Information Systems student at Cakrawala University with an interest in business analysis and systems analysis. I am experienced in identifying user needs through interviews, mapping current processes to target workflows, compiling process documentation, and analyzing data to ensure operational needs are better structured.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Case Studies</a>
+          <a href="Anisa Wulandari_Portofolio.pdf" download class="btn btn-outline">Download Portfolio (PDF)</a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-photo-wrap">
+          <img src="profile-anisa.jpg" alt="Anisa Wulandari" />
+        </div>
+        <div class="profile-meta-title">Anisa Wulandari</div>
+        <div class="profile-meta-sub">Business &amp; Systems Analyst Enthusiast</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Core Competencies</div>
+        <h2 class="section-title">Skills &amp; Analytical Capabilities</h2>
+        <p class="section-desc">Bridging business requirements, operational workflows, and technical implementation through structured analysis.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-num">01</div>
+          <h3>User Research</h3>
+          <div class="tag-list">
+            <span class="tag">User Interview</span>
+            <span class="tag">User Persona</span>
+            <span class="tag">Journey Mapping</span>
+            <span class="tag">Friction Point Analysis</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-num">02</div>
+          <h3>Analysis &amp; Modeling</h3>
+          <div class="tag-list">
+            <span class="tag">Requirements Gathering</span>
+            <span class="tag">BPMN Process Modeling</span>
+            <span class="tag">Gap Analysis</span>
+            <span class="tag">User Stories</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-num">03</div>
+          <h3>Tools &amp; Data</h3>
+          <div class="tag-list">
+            <span class="tag">Google Sheets</span>
+            <span class="tag">Python (Pandas)</span>
+            <span class="tag">Looker Studio</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Canva</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects & Case Studies -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Selected Work</div>
+        <h2 class="section-title">Featured Case Studies &amp; Projects</h2>
+        <p class="section-desc">Real-world process improvements, system blueprints, and operational problem-solving initiatives.</p>
+      </div>
+
+      <div class="projects-stack">
+        <!-- Project 1 -->
+        <article class="case-card">
+          <div class="case-header">
+            <div>
+              <span class="case-badge">Project 01 - UX Research, Design Thinking &amp; Usability Evaluation</span>
+              <h3>Digital Product Workflow &amp; 3D Design Learning Solution</h3>
+            </div>
+            <div class="metrics-strip">
+              <span class="metric-pill">Task Completion: 100% (+20%)</span>
+              <span class="metric-pill">Time on Task: 48s (+36.8%)</span>
+              <span class="metric-pill">Error Reduction: -90.9%</span>
+              <span class="metric-pill">SEQ: 6.5 / 7.0</span>
+            </div>
+          </div>
+
+          <div class="case-body-grid">
+            <div class="case-details">
+              <h4>1. Research Objectives &amp; Scope</h4>
+              <p>Identified pain points in the user experience and key user needs within the digital product workflow, including behavioral analysis, barriers to usage, and designing a step-by-step learning solution for beginners in 3D design.</p>
+
+              <h4>2. Research Process &amp; Analytical Contributions</h4>
+              <ul>
+                <li><strong>User Interviews &amp; Synthesis:</strong> Explored motivations, habits, and challenges through in-depth interviews to build User Personas, Empathy Maps, and Customer Journey Maps.</li>
+                <li><strong>Solution Prioritization:</strong> Evaluated solution ideas using an Impact/Effort matrix to isolate high-value, priority features.</li>
+                <li><strong>Flow Visualization:</strong> Translated solution concepts into a 6-panel storyboard for intuitive team alignment.</li>
+              </ul>
+
+              <h4>3. Validation, Iteration &amp; Impact</h4>
+              <ul>
+                <li><strong>Usability Testing:</strong> Led testing sessions with 5 participants to gauge navigation effectiveness.</li>
+                <li><strong>Data-Driven Iteration:</strong> Refined progress metadata, feedback, and exit dialogs to hit 100% completion rate, speed up tasks by 36.8%, cut errors by 90.9%, and achieve an SEQ score of 6.5/7.0.</li>
+              </ul>
+            </div>
+
+            <div class="visual-box">
+              <img src="project1-chart.png" alt="UX Research Usability Metric Chart" />
+              <p class="visual-caption">Click chart to enlarge view</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="case-card">
+          <div class="case-header">
+            <div>
+              <span class="case-badge">Project 02 - Organization Workflow Optimization</span>
+              <h3>Toko Kelontong Mal Workflow Optimization (As-Is to To-Be)</h3>
+            </div>
+            <div class="metrics-strip">
+              <span class="metric-pill">Automated POS Sync</span>
+              <span class="metric-pill">Real-time Stock Monitoring</span>
+            </div>
+          </div>
+
+          <div class="case-body-grid">
+            <div class="case-details">
+              <h4>Current Status &amp; Challenges</h4>
+              <p>Operational transactions were recorded manually, triggering repetitive data entry, high risk of discrepancies, and lengthy reconciliation cycles.</p>
+
+              <h4>Proposed Design &amp; Specifications</h4>
+              <ul>
+                <li><strong>Workflow Streamlining:</strong> Migrated to a single standardized digital form featuring automatic input validation and a centralized database.</li>
+                <li><strong>User Story Specifications:</strong> Defined role-specific requirements for Operations Staff, Team Leader, and Owner complete with automated report aggregation and discrepancy flags.</li>
+              </ul>
+            </div>
+
+            <div class="visual-box">
+              <img src="project2-bpmn.png" alt="Toko Kelontong Mal As-Is and To-Be BPMN Workflow" />
+              <p class="visual-caption">Click BPMN workflow diagram to enlarge view</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership / Experience Section -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Leadership &amp; Organization</div>
+        <h2 class="section-title">President of Youth Science Club (SMAN 3 Boyolali)</h2>
+        <p class="section-desc">Driving research programs, workflow efficiency, and member engagement.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-body-grid" style="grid-template-columns: 1fr 1fr; align-items: center;">
+          <div class="case-details">
+            <h4>Key Responsibilities &amp; Achievements</h4>
+            <ul>
+              <li><strong>Team Leadership:</strong> Led 50 members in planning and executing the annual research program on schedule.</li>
+              <li><strong>Scientific Data &amp; Reporting:</strong> Guided teams in gathering survey/observation data and processing quantitative/qualitative data for objective research reports.</li>
+              <li><strong>Process Optimization:</strong> Analyzed and streamlined research proposal drafting workflows, cutting revision and preparation time by 20%.</li>
+              <li><strong>Event Coordination:</strong> Coordinated school science fairs and program outreach, boosting new member registrations by 45%.</li>
+            </ul>
+          </div>
+          <div class="visual-box">
+            <img src="experience-kir.jpg" alt="Youth Science Club presentation activity" />
+            <p class="visual-caption">KIR Science Club Activity Presentation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-card">
+        <div>
+          <h2>Let's Work Together</h2>
+          <p>
+            Open for Business Analyst, Systems Analyst, or Data/Operations Internships &amp; Entry-Level Roles. Let's connect!
+          </p>
+        </div>
+
+        <div class="contact-list">
+          <a href="https://www.linkedin.com/in/anisawulandari-/" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div>
+              <span class="contact-label">LinkedIn Profile</span>
+              <span class="contact-value">linkedin.com/in/anisawulandari</span>
+            </div>
+            <span>&nearr;</span>
+          </a>
+
+          <a href="https://sites.google.com/view/anisawu/dashboard" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div>
+              <span class="contact-label">Google Sites Dashboard</span>
+              <span class="contact-value">sites.google.com/view/anisawu/dashboard</span>
+            </div>
+            <span>&nearr;</span>
+          </a>
+
+          <a href="https://anisawulandari29.github.io/anisawu.github.io/" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div>
+              <span class="contact-label">GitHub Pages Website</span>
+              <span class="contact-value">anisawulandari29.github.io/anisawu.github.io</span>
+            </div>
+            <span>&nearr;</span>
+          </a>
+
+          <a href="mailto:anisawulan5555@gmail.com" class="contact-item">
+            <div>
+              <span class="contact-label">Email</span>
+              <span class="contact-value">anisawulan5555@gmail.com</span>
+            </div>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Anisa Wulandari. All rights reserved.</span>
+        <span>Information Systems &bull; Cakrawala University</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <img id="lightbox-img" src="" alt="Expanded Preview" />
+  </div>
+
+  <!-- JavaScript for Lightbox Zoom -->
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const zoomableImages = document.querySelectorAll('.visual-box img');
+
+    zoomableImages.forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
